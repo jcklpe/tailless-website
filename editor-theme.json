@@ -1,0 +1,35 @@
+{
+  "schema": "tail-editor-theme/0.1",
+  "id": "my-website-tail-editor-theme",
+  "name": "Warm Paper & Blueprint",
+  "author": "Aslan French",
+  "variants": {
+    "light": {
+      "ink": "#0c112b",
+      "paper": "#fefcf9",
+      "chrome": "#f3efe5",
+      "line": "rgb(12 17 43 / 14%)",
+      "borderControl": "rgb(12 17 43 / 36%)",
+      "accent": "#2657eb",
+      "onAccent": "#ffffff",
+      "danger": "#b42318"
+    },
+    "dark": {
+      "ink": "#e8e9f0",
+      "paper": "#12152a",
+      "chrome": "#1b1f38",
+      "line": "rgb(232 233 240 / 16%)",
+      "borderControl": "rgb(232 233 240 / 38%)",
+      "accent": "#7c9cff",
+      "onAccent": "#0c112b",
+      "danger": "#ff7b72"
+    }
+  },
+  "typography": {
+    "sans": "'IBM Plex Sans', system-ui, sans-serif",
+    "mono": "'IBM Plex Mono', ui-monospace, monospace",
+    "fontSize": "16px",
+    "lineHeight": "1.55",
+    "measure": "42rem"
+  }
+}

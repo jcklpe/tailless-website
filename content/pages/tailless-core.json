@@ -1,0 +1,94 @@
+{
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "page-tailless-core",
+    "kind": "page",
+    "slug": "tailless-core",
+    "title": "tailless-core",
+    "navLabel": "tailless-core",
+    "navOrder": 3,
+    "uri": "/tailless-core/",
+    "excerpt": "Rust storage engine (tailless-store), CLI (tailless-cli), and MCP server (tailless-mcp).",
+    "children": [
+      "img-core-logo",
+      "p-core-intro",
+      "rep-crates",
+      "h-cli-examples",
+      "code-cli"
+    ]
+  },
+  "nodes": {
+    "img-core-logo": {
+      "id": "img-core-logo",
+      "type": "image",
+      "asset": "asset-core-logo",
+      "style": { "align": "center" }
+    },
+    "p-core-intro": {
+      "id": "p-core-intro",
+      "type": "paragraph",
+      "inline": [
+        { "text": "tailless-core", "marks": ["strong"] },
+        { "text": " implements validation, revision hashing, atomic file writes, and batch mutations for the " },
+        { "text": "content-graph/0.1", "marks": ["code"] },
+        { "text": " schema in Rust, shared identically by the desktop app, CLI tools, and MCP agents." }
+      ]
+    },
+    "rep-crates": {
+      "id": "rep-crates",
+      "type": "repeater",
+      "view": "grid",
+      "fields": [
+        { "key": "badge", "label": "Crate", "type": "text" },
+        { "key": "title", "label": "Role", "type": "text" },
+        { "key": "summary", "label": "Summary", "type": "text" },
+        { "key": "link", "label": "Repo", "type": "link" },
+        { "key": "linkLabel", "label": "Label", "type": "text" }
+      ],
+      "items": [
+        {
+          "badge": "Library",
+          "title": "tailless-store",
+          "summary": "Validates tree reachability, parent backlinks, asset references, and optimistic concurrency revisions before writing a single byte.",
+          "link": { "url": "https://github.com/jcklpe/tailless-core" },
+          "linkLabel": "Source on GitHub →"
+        },
+        {
+          "badge": "CLI",
+          "title": "tailless-cli",
+          "summary": "Inspect outlines, validate folders, create or rename documents, import media, and apply batch operations from scripts.",
+          "link": { "url": "https://github.com/jcklpe/tailless-core" },
+          "linkLabel": "CLI reference →"
+        },
+        {
+          "badge": "MCP",
+          "title": "tailless-mcp",
+          "summary": "Stdio Model Context Protocol server exposing structured document reading and safe patch operations to coding agents.",
+          "link": { "url": "https://github.com/jcklpe/tailless-core" },
+          "linkLabel": "MCP server →"
+        }
+      ]
+    },
+    "h-cli-examples": {
+      "id": "h-cli-examples",
+      "type": "heading",
+      "level": 2,
+      "inline": [{ "text": "Common CLI Commands" }]
+    },
+    "code-cli": {
+      "id": "code-cli",
+      "type": "code",
+      "language": "sh",
+      "text": "tailless-cli list content/\ntailless-cli validate content/pages/*.json\ntailless-cli outline content/pages/home.json\ntailless-cli import-media content/ ./logo.png"
+    }
+  },
+  "assets": {
+    "asset-core-logo": {
+      "id": "asset-core-logo",
+      "src": "media/tailless-core-logo.png",
+      "alt": "tailless-core logo",
+      "width": 2000,
+      "height": 667
+    }
+  }
+}

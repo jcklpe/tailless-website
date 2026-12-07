@@ -1,0 +1,175 @@
+{
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "page-home",
+    "kind": "page",
+    "slug": "home",
+    "title": "tailless",
+    "navLabel": "Home",
+    "navOrder": 1,
+    "uri": "/",
+    "seoDescription": "A local-first desktop and web block editor, validated JSON content store, and static publishing stack where people and coding agents edit the same files.",
+    "children": [
+      "group-hero",
+      "h-what-it-is",
+      "p-what-it-is",
+      "rep-ecosystem",
+      "h-install",
+      "p-install",
+      "code-brew",
+      "h-community",
+      "p-community"
+    ]
+  },
+  "nodes": {
+    "group-hero": {
+      "id": "group-hero",
+      "type": "group",
+      "style": { "role": "hero" },
+      "children": ["img-hero-logo", "p-hero-tagline", "rep-hero-links"]
+    },
+    "img-hero-logo": {
+      "id": "img-hero-logo",
+      "type": "image",
+      "parent": "group-hero",
+      "asset": "asset-tailless-logo"
+    },
+    "p-hero-tagline": {
+      "id": "p-hero-tagline",
+      "type": "paragraph",
+      "parent": "group-hero",
+      "inline": [
+        { "text": "Write in a clean, local-first desktop app while keeping every page and post as readable, validated JSON files on your computer—ready for Git, coding agents, and static publishing without databases or lock-in." }
+      ]
+    },
+    "rep-hero-links": {
+      "id": "rep-hero-links",
+      "type": "repeater",
+      "parent": "group-hero",
+      "view": "list",
+      "fields": [
+        { "key": "label", "label": "Label", "type": "text" },
+        { "key": "link", "label": "Link", "type": "link" }
+      ],
+      "items": [
+        { "label": "Get tail-editor", "link": { "docId": "page-tail-editor" } },
+        { "label": "GitHub Releases", "link": { "url": "https://github.com/jcklpe/tail-editor/releases" } },
+        { "label": "tail-editor Repo", "link": { "url": "https://github.com/jcklpe/tail-editor" } },
+        { "label": "tailless-core Repo", "link": { "url": "https://github.com/jcklpe/tailless-core" } },
+        { "label": "How It Works", "link": { "docId": "page-architecture" } }
+      ]
+    },
+    "h-what-it-is": {
+      "id": "h-what-it-is",
+      "type": "heading",
+      "level": 2,
+      "inline": [{ "text": "Why tailless?" }]
+    },
+    "p-what-it-is": {
+      "id": "p-what-it-is",
+      "type": "paragraph",
+      "inline": [
+        { "text": "Traditional CMS platforms bundle the editor, database, and public site together. " },
+        { "text": "tailless", "marks": ["strong"] },
+        { "text": " separates them cleanly: one JSON file per document (" },
+        { "text": "content-graph/0.1", "marks": ["code"] },
+        { "text": "), a Rust store that validates every edit atomically, and decoupled frontends—including this very site, compiled directly to GitHub Pages." }
+      ]
+    },
+    "rep-ecosystem": {
+      "id": "rep-ecosystem",
+      "type": "repeater",
+      "view": "grid",
+      "fields": [
+        { "key": "badge", "label": "Badge", "type": "text" },
+        { "key": "title", "label": "Title", "type": "text" },
+        { "key": "summary", "label": "Summary", "type": "text" },
+        { "key": "link", "label": "Link", "type": "link" },
+        { "key": "linkLabel", "label": "Link Label", "type": "text" }
+      ],
+      "items": [
+        {
+          "badge": "AGPL-3.0-only",
+          "title": "tail-editor",
+          "summary": "Local-first Tauri 2 desktop and web block editor built with Vue 3 and ProseMirror. Edit pages, links, repeaters, footnotes, and media with live disk sync.",
+          "link": { "docId": "page-tail-editor" },
+          "linkLabel": "Explore tail-editor →"
+        },
+        {
+          "badge": "AGPL-3.0-only",
+          "title": "tailless-core",
+          "summary": "Rust storage library (tailless-store), agent CLI (tailless-cli), and MCP stdio server (tailless-mcp) with revision-checked batch operations.",
+          "link": { "docId": "page-tailless-core" },
+          "linkLabel": "Explore tailless-core →"
+        },
+        {
+          "badge": "MIT",
+          "title": "tailless-github-publish",
+          "summary": "Zero-dependency Node static HTML compiler and GitHub Action that compiles any content-graph/0.1 folder into clean static HTML and deploys to GitHub Pages.",
+          "link": { "url": "https://github.com/jcklpe/tailless-github-publish" },
+          "linkLabel": "View compiler repo →"
+        },
+        {
+          "badge": "MIT",
+          "title": "Open Specifications",
+          "summary": "Documented formats for structured content graphs, block contracts (site-theme/0.1), and light/dark editor palettes (tail-editor-theme/0.1).",
+          "link": { "docId": "page-architecture" },
+          "linkLabel": "See the architecture →"
+        }
+      ]
+    },
+    "h-install": {
+      "id": "h-install",
+      "type": "heading",
+      "level": 2,
+      "inline": [{ "text": "Quick Install (macOS)" }]
+    },
+    "p-install": {
+      "id": "p-install",
+      "type": "paragraph",
+      "inline": [
+        { "text": "Install " },
+        { "text": "tail-editor", "marks": ["code"] },
+        { "text": " via the " },
+        { "text": "Homebrew tap", "href": "https://github.com/jcklpe/homebrew-tail-editor" },
+        { "text": ", or download macOS, Windows, and Linux builds directly from " },
+        { "text": "GitHub Releases", "href": "https://github.com/jcklpe/tail-editor/releases" },
+        { "text": "." }
+      ]
+    },
+    "code-brew": {
+      "id": "code-brew",
+      "type": "code",
+      "language": "sh",
+      "text": "brew tap jcklpe/tail-editor\nbrew trust jcklpe/tail-editor\nbrew install --cask jcklpe/tail-editor/tail-editor"
+    },
+    "h-community": {
+      "id": "h-community",
+      "type": "heading",
+      "level": 2,
+      "inline": [{ "text": "Contribute & Feedback" }]
+    },
+    "p-community": {
+      "id": "p-community",
+      "type": "paragraph",
+      "inline": [
+        { "text": "Found a bug? " },
+        { "text": "Open an issue on GitHub", "href": "https://github.com/jcklpe/tail-editor/issues" },
+        { "text": ". Have an idea or workflow question? Join " },
+        { "text": "GitHub Discussions", "href": "https://github.com/jcklpe/tail-editor/discussions" },
+        { "text": ". All binaries are built transparently via " },
+        { "text": "GitHub Actions", "href": "https://github.com/jcklpe/tail-editor/actions" },
+        { "text": " with no proprietary telemetry or cloud dependencies." }
+      ]
+    }
+  },
+  "assets": {
+    "asset-tailless-logo": {
+      "id": "asset-tailless-logo",
+      "src": "media/tailless-logo.png",
+      "alt": "tailless wordmark",
+      "width": 2000,
+      "height": 667
+    }
+  }
+}

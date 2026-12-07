@@ -1,0 +1,89 @@
+{
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "page-architecture",
+    "kind": "page",
+    "slug": "architecture",
+    "title": "Architecture",
+    "navLabel": "Architecture",
+    "navOrder": 4,
+    "uri": "/architecture/",
+    "excerpt": "How content, site themes, editor themes, and GitHub Pages static publishing snap together.",
+    "children": [
+      "p-arch-intro",
+      "rep-layers",
+      "h-publish",
+      "p-publish",
+      "code-workflow"
+    ]
+  },
+  "nodes": {
+    "p-arch-intro": {
+      "id": "p-arch-intro",
+      "type": "paragraph",
+      "inline": [
+        { "text": "Every concern lives in its own repository so content stays portable across frameworks, editors, and hosts—including this site, authored as " },
+        { "text": "content-graph/0.1", "marks": ["code"] },
+        { "text": " JSON in " },
+        { "text": "jcklpe/tailless-website", "href": "https://github.com/jcklpe/tailless-website" },
+        { "text": " and compiled via " },
+        { "text": "jcklpe/tailless-github-publish", "href": "https://github.com/jcklpe/tailless-github-publish" },
+        { "text": "." }
+      ]
+    },
+    "rep-layers": {
+      "id": "rep-layers",
+      "type": "repeater",
+      "view": "specs",
+      "fields": [
+        { "key": "label", "label": "Layer", "type": "text" },
+        { "key": "value", "label": "Schema / Role", "type": "text" },
+        { "key": "link", "label": "Repo", "type": "link" }
+      ],
+      "items": [
+        {
+          "label": "Content Graph",
+          "value": "content-graph/0.1 JSON files + media/ folder, validated by tailless-store",
+          "link": { "url": "https://github.com/jcklpe/tailless-spec" }
+        },
+        {
+          "label": "Site Theme",
+          "value": "site-theme/0.1 content-types, custom block contracts, and starter page templates",
+          "link": { "url": "https://github.com/jcklpe/tailless-spec/blob/main/site-theme.md" }
+        },
+        {
+          "label": "Editor Theme",
+          "value": "tail-editor-theme/0.1 light/dark color palettes and reading typography",
+          "link": { "url": "https://github.com/jcklpe/tail-editor-theme-spec" }
+        },
+        {
+          "label": "Static Publisher",
+          "value": "tailless-github-publish GitHub Action + CLI for static GitHub Pages builds",
+          "link": { "url": "https://github.com/jcklpe/tailless-github-publish" }
+        }
+      ]
+    },
+    "h-publish": {
+      "id": "h-publish",
+      "type": "heading",
+      "level": 2,
+      "inline": [{ "text": "Deploy Any tailless Site to GitHub Pages" }]
+    },
+    "p-publish": {
+      "id": "p-publish",
+      "type": "paragraph",
+      "inline": [
+        { "text": "GitHub Pages serves static HTML, CSS, and media files directly from Actions artifacts—so your content repository stays pure JSON and media while " },
+        { "text": "tailless-github-publish", "marks": ["code"] },
+        { "text": " generates the static output during CI." }
+      ]
+    },
+    "code-workflow": {
+      "id": "code-workflow",
+      "type": "code",
+      "language": "yaml",
+      "text": "- uses: actions/checkout@v4\n- uses: jcklpe/tailless-github-publish@main\n  with:\n    content-dir: content\n    editor-theme: editor-theme.json\n    out-dir: dist\n    base-path: /${{ github.event.repository.name }}\n    site-url: https://${{ github.repository_owner }}.github.io"
+    }
+  },
+  "assets": {}
+}

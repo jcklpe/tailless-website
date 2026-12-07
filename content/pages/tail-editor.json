@@ -1,0 +1,138 @@
+{
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "page-tail-editor",
+    "kind": "page",
+    "slug": "tail-editor",
+    "title": "tail-editor",
+    "navLabel": "tail-editor",
+    "navOrder": 2,
+    "uri": "/tail-editor/",
+    "excerpt": "Friendly desktop and web block editor for local-first content-graph/0.1 folders.",
+    "children": [
+      "img-tail-editor",
+      "p-intro",
+      "rep-features",
+      "h-downloads",
+      "rep-downloads",
+      "h-keys",
+      "list-editing",
+      "h-links"
+    ]
+  },
+  "nodes": {
+    "img-tail-editor": {
+      "id": "img-tail-editor",
+      "type": "image",
+      "asset": "asset-tail-editor-logo",
+      "style": { "align": "center" }
+    },
+    "p-intro": {
+      "id": "p-intro",
+      "type": "paragraph",
+      "inline": [
+        { "text": "tail-editor", "marks": ["strong"] },
+        { "text": " is a local-first desktop app (built with Tauri 2, Vue 3, and ProseMirror) that edits structured JSON documents directly on disk while syncing live with external scripts or AI agents." }
+      ]
+    },
+    "rep-features": {
+      "id": "rep-features",
+      "type": "repeater",
+      "view": "specs",
+      "fields": [
+        { "key": "label", "label": "Detail", "type": "text" },
+        { "key": "value", "label": "Value", "type": "text" },
+        { "key": "link", "label": "Link", "type": "link" }
+      ],
+      "items": [
+        { "label": "License", "value": "AGPL-3.0-only", "link": { "url": "https://www.gnu.org/licenses/agpl-3.0.html" } },
+        { "label": "Source Code", "value": "github.com/jcklpe/tail-editor", "link": { "url": "https://github.com/jcklpe/tail-editor" } },
+        { "label": "Platforms", "value": "macOS (Apple Silicon), Windows (.msi/.exe), Linux (.AppImage/.deb/.rpm)" },
+        { "label": "Theme Support", "value": "tail-editor-theme/0.1 (Light, Dark, System)", "link": { "url": "https://github.com/jcklpe/tail-editor-theme-spec" } }
+      ]
+    },
+    "h-downloads": {
+      "id": "h-downloads",
+      "type": "heading",
+      "level": 2,
+      "inline": [{ "text": "Downloads & Gatekeeper Note" }]
+    },
+    "rep-downloads": {
+      "id": "rep-downloads",
+      "type": "repeater",
+      "view": "grid",
+      "fields": [
+        { "key": "title", "label": "Platform", "type": "text" },
+        { "key": "summary", "label": "Notes", "type": "text" },
+        { "key": "code", "label": "Command", "type": "text" },
+        { "key": "link", "label": "Link", "type": "link" },
+        { "key": "linkLabel", "label": "Action", "type": "text" }
+      ],
+      "items": [
+        {
+          "title": "macOS (Homebrew Cask)",
+          "summary": "Unsigned/unnotarized builds currently require clearing the quarantine attribute once after install.",
+          "code": "brew tap jcklpe/tail-editor && brew install --cask jcklpe/tail-editor/tail-editor\nxattr -cr /Applications/tail-editor.app",
+          "link": { "url": "https://github.com/jcklpe/homebrew-tail-editor" },
+          "linkLabel": "Homebrew tap →"
+        },
+        {
+          "title": "Windows & Linux Releases",
+          "summary": "Automated release builds published directly from GitHub Actions for every tagged release.",
+          "link": { "url": "https://github.com/jcklpe/tail-editor/releases" },
+          "linkLabel": "Download installers →"
+        }
+      ]
+    },
+    "h-keys": {
+      "id": "h-keys",
+      "type": "heading",
+      "level": 2,
+      "inline": [{ "text": "Built for Clean Writing" }]
+    },
+    "list-editing": {
+      "id": "list-editing",
+      "type": "list",
+      "ordered": false,
+      "children": ["li-1", "li-2", "li-3"]
+    },
+    "li-1": {
+      "id": "li-1",
+      "type": "listItem",
+      "parent": "list-editing",
+      "inline": [{ "text": "Slash menu (/), bubble formatting bar, Markdown shortcuts (including [link](url) links and footnotes), and keyboard-navigable block selection." }]
+    },
+    "li-2": {
+      "id": "li-2",
+      "type": "listItem",
+      "parent": "list-editing",
+      "inline": [{ "text": "Revision-checked atomic saves through tailless-store so external CLI or MCP edits never silently overwrite your work." }]
+    },
+    "li-3": {
+      "id": "li-3",
+      "type": "listItem",
+      "parent": "list-editing",
+      "inline": [{ "text": "Native support for repeaters, dynamic collections, site-theme/0.1 custom block contracts, and live media imports." }]
+    },
+    "h-links": {
+      "id": "h-links",
+      "type": "paragraph",
+      "inline": [
+        { "text": "Report bugs on " },
+        { "text": "GitHub Issues", "href": "https://github.com/jcklpe/tail-editor/issues" },
+        { "text": " or propose enhancements in " },
+        { "text": "GitHub Discussions", "href": "https://github.com/jcklpe/tail-editor/discussions" },
+        { "text": "." }
+      ]
+    }
+  },
+  "assets": {
+    "asset-tail-editor-logo": {
+      "id": "asset-tail-editor-logo",
+      "src": "media/tail-editor-logo.png",
+      "alt": "tail-editor logo",
+      "width": 2000,
+      "height": 667
+    }
+  }
+}

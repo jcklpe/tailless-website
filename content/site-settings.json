@@ -1,0 +1,24 @@
+{
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "settings-site",
+    "kind": "settings",
+    "slug": "site-settings",
+    "title": "Site Settings",
+    "siteTitle": "tailless",
+    "footerHeading": "tailless — open-source structured publishing (AGPL-3.0-only)",
+    "footerLinks": [
+      { "label": "Home", "docId": "page-home" },
+      { "label": "tail-editor", "docId": "page-tail-editor" },
+      { "label": "tailless-core", "docId": "page-tailless-core" },
+      { "label": "Architecture", "docId": "page-architecture" },
+      { "label": "GitHub (tail-editor)", "url": "https://github.com/jcklpe/tail-editor" },
+      { "label": "Releases", "url": "https://github.com/jcklpe/tail-editor/releases" },
+      { "label": "Report a Bug", "url": "https://github.com/jcklpe/tail-editor/issues" },
+      { "label": "Feature Requests", "url": "https://github.com/jcklpe/tail-editor/discussions" }
+    ],
+    "children": []
+  },
+  "nodes": {},
+  "assets": {}
+}
